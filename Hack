@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#020303">
+<title>SECURITY BREACH</title>
+<style>
+:root{--red:#ff1838;--green:#00ff79;--bg:#020303}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:var(--bg);color:#d8ffe5;font-family:ui-monospace,Consolas,monospace;overflow:hidden}
+body{display:grid;place-items:center}
+#app{position:relative;width:100%;height:100%;padding:22px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at center,#101b16 0%,#030605 65%,#000 100%);overflow:hidden}
+#app:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.28) 4px 5px);opacity:.55}
+.top,.main,.bottom{position:relative;z-index:2}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#7c9b88;letter-spacing:2px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:7px;box-shadow:0 0 12px var(--red);animation:blink .7s infinite}
+.main{text-align:center}
+h1{font-size:clamp(26px,8vw,48px);line-height:1.05;color:var(--red);text-shadow:0 0 10px #ff183899,0 0 30px #ff183866;letter-spacing:2px;margin:14px 0}
+.sub{font-size:12px;color:#91a99a;letter-spacing:2px}
+.terminal{margin:25px auto 18px;text-align:left;max-width:580px;height:210px;overflow:hidden;border:1px solid #174b31;background:#020805cc;padding:15px;box-shadow:0 0 25px #00ff791c}
+.line{font-size:12px;line-height:1.8;color:var(--green);white-space:pre-wrap}
+.line.warn{color:#ff5368}.line.dim{color:#72917d}
+.progress-wrap{max-width:580px;margin:auto;text-align:left}
+.progress-label{display:flex;justify-content:space-between;font-size:11px;color:#9bb6a4;margin-bottom:8px}
+.track{height:8px;background:#18231c;border:1px solid #355342}
+#bar{height:100%;width:0;background:var(--green);box-shadow:0 0 14px var(--green);transition:width .35s}
+#status{margin-top:15px;color:var(--red);font-weight:bold;letter-spacing:2px;font-size:13px;min-height:20px}
+.bottom{text-align:center;color:#53685b;font-size:10px;letter-spacing:1px}
+button{border:1px solid var(--red);background:#24040a;color:#fff;padding:16px 24px;font: bold 14px ui-monospace,monospace;letter-spacing:2px;cursor:pointer;box-shadow:0 0 20px #ff183833}
+button:active{transform:scale(.97)}
+#start{margin-top:18px}
+#overlay{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;flex-direction:column;background:#000;text-align:center;padding:20px}
+#overlay.show{display:flex}
+#face{font-size:min(58vw,330px);line-height:1;color:#fff;text-shadow:0 0 22px red,0 0 65px red;animation:jerk .09s infinite}
+#scareText{font-size:clamp(22px,7vw,42px);font-weight:900;color:red;text-shadow:0 0 18px red;letter-spacing:3px;margin:12px}
+#reveal{display:none;position:fixed;inset:0;z-index:20;background:radial-gradient(circle,#102619,#010302 70%);color:#fff;align-items:center;justify-content:center;text-align:center;padding:25px;flex-direction:column}
+#reveal.show{display:flex}
+#reveal h2{font-size:clamp(32px,9vw,58px);color:var(--green);text-shadow:0 0 20px #00ff79}
+#reveal p{color:#b6c9bc;line-height:1.7;max-width:420px}
+.glitch{animation:glitch .18s infinite}
+@keyframes blink{50%{opacity:.15}}
+@keyframes jerk{0%{transform:translate(2px,-2px) rotate(-2deg)}50%{transform:translate(-3px,2px) rotate(2deg)}100%{transform:translate(1px,1px)}}
+@keyframes glitch{0%{transform:translate(2px,0);filter:hue-rotate(0)}25%{transform:translate(-3px,2px);filter:hue-rotate(80deg)}50%{transform:translate(3px,-2px)}75%{transform:translate(-1px,-1px);filter:hue-rotate(180deg)}}
+@media(max-height:650px){.terminal{height:150px;margin:12px auto}.main{margin:auto 0}h1{margin:8px 0}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top"><span><i class="dot"></i>CONEXIÓN NO SEGURA</span><span id="clock">00:00:00</span></div>
+  <main class="main">
+    <div class="sub">REMOTE ACCESS PROTOCOL // UNKNOWN</div>
+    <h1 id="headline">DISPOSITIVO<br>VULNERABLE</h1>
+    <div class="terminal" id="terminal">
+      <div class="line">> Esperando autorización...</div>
+      <div class="line dim">> Sistema de diagnóstico preparado.</div>
+      <div class="line dim">> Pulsa INICIAR para comenzar la simulación.</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label"><span>ANÁLISIS DEL SISTEMA</span><span id="pct">0%</span></div>
+      <div class="track"><div id="bar"></div></div>
+    </div>
+    <div id="status">ESTADO: EN ESPERA</div>
+    <div id="autostart" style="margin-top:18px;color:#ff5368;font-size:11px;letter-spacing:1px">INICIANDO AUTOMÁTICAMENTE...</div>
+  </main>
+  <div class="bottom">SIMULACIÓN DE TERROR DIGITAL // NO SE RECOPILAN DATOS</div>
+</div>
+
+<div id="overlay">
+  <div id="face">☠</div>
+  <div id="scareText">¡TE ESTOY VIENDO!</div>
+</div>
+<div id="reveal">
+  <div style="font-size:58px">😈</div>
+  <h2>¡ERA UNA BROMA!</h2>
+  <p>Tu teléfono está bien. Todo lo que viste fue una simulación. No se accedió a tu cámara, fotos, contactos ni archivos.</p>
+  <button id="again">REPETIR EL SUSTO</button>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let audioCtx=null, timers=[], running=false, progress=0;
+function beep(freq=440,duration=.12,type='square',volume=.045){
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type=type;o.frequency.value=freq;g.gain.value=volume;
+    o.connect(g);g.connect(audioCtx.destination);o.start();
+    g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+    o.stop(audioCtx.currentTime+duration);
+  }catch(e){}
+}
+function buzz(pattern){if(navigator.vibrate)navigator.vibrate(pattern)}
+function addLine(text,kind=''){
+  const d=document.createElement('div');d.className='line '+kind;d.textContent='> '+text;
+  $('terminal').appendChild(d);$('terminal').scrollTop=$('terminal').scrollHeight;
+}
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function start(){
+ if(running)return;running=true;progress=0;const launch=$('autostart');if(launch)launch.style.display='none';
+ $('terminal').innerHTML='';$('status').textContent='ESTADO: ESCANEANDO...';
+ const steps=[
+  [500,'Iniciando protocolo remoto...', ''],
+  [1200,'Buscando dispositivos conectados...', ''],
+  [2100,'Detectando galería multimedia... [SIMULADO]','warn'],
+  [3000,'Analizando cámara frontal... [SIMULADO]','warn'],
+  [3900,'Revisando contactos... [SIMULADO]','warn'],
+  [4800,'Conexión desconocida detectada.','warn'],
+  [5700,'Intento de acceso remoto detectado.','warn'],
+  [6600,'ERROR: NO SE PUEDE DETENER EL PROCESO','warn'],
+  [7500,'ALERTA: ACTIVIDAD CRÍTICA','warn']
+ ];
+ steps.forEach(([t,msg,kind],i)=>later(()=>{
+  addLine(msg,kind);progress=Math.min(96,Math.round((i+1)/steps.length*96));
+  $('bar').style.width=progress+'%';$('pct').textContent=progress+'%';
+  beep(i>4?180:520,.09,i>4?'sawtooth':'square',.025);
+  if(i===5){$('headline').textContent='ACCESO DETECTADO';$('headline').classList.add('glitch');buzz([100,60,100]);}
+ },t));
+ later(()=>{
+  $('status').textContent='¡PELIGRO! INTRUSIÓN INMINENTE';
+  $('headline').textContent='NO APAGUES EL TELÉFONO';
+  $('pct').textContent='99%';$('bar').style.width='99%';
+  addLine('INICIANDO SECUENCIA FINAL...', 'warn');buzz([250,100,250,100,500]);
+  beep(90,.7,'sawtooth',.08);
+ },8500);
+ later(()=>{
+  $('overlay').classList.add('show');buzz([500,100,500,100,800]);
+  beep(65,.9,'sawtooth',.12);
+ },9700);
+ later(()=>{
+  $('overlay').classList.remove('show');$('reveal').classList.add('show');running=false;
+ },11600);
+}
+function reset(){
+ timers.forEach(clearTimeout);timers=[];running=false;progress=0;
+ $('reveal').classList.remove('show');$('overlay').classList.remove('show');
+ $('app').style.display='flex';$('headline').innerHTML='DISPOSITIVO<br>VULNERABLE';
+ $('headline').classList.remove('glitch');$('terminal').innerHTML='<div class="line">> Esperando autorización...</div><div class="line dim">> Simulación lista.</div>';
+ $('bar').style.width='0%';$('pct').textContent='0%';$('status').textContent='ESTADO: EN ESPERA';const launch=$('autostart');if(launch)launch.style.display='block';
+}
+$('again').addEventListener('click',reset);
+function clock(){const d=new Date();$('clock').textContent=d.toLocaleTimeString('es-SV',{hour12:false})}
+clock();setInterval(clock,1000);
+// La simulación visual comienza automáticamente al abrir la página.
+window.addEventListener('load',()=>setTimeout(start,900));
+</script>
+</body>
+</html>
