@@ -135,7 +135,7 @@ function reset(){
  $('headline').classList.remove('glitch');$('terminal').innerHTML='<div class="line">> Esperando autorización...</div><div class="line dim">> Simulación lista.</div>';
  $('bar').style.width='0%';$('pct').textContent='0%';$('status').textContent='ESTADO: EN ESPERA';const launch=$('autostart');if(launch)launch.style.display='block';
 }
-$('again').addEventListener('click',reset);
+$('reveal').addEventListener('click',reset);
 function clock(){const d=new Date();$('clock').textContent=d.toLocaleTimeString('es-SV',{hour12:false})}
 clock();setInterval(clock,1000);
 // La simulación visual comienza automáticamente al abrir la página.
