@@ -35,8 +35,29 @@
   .brand small{display:block;font-size:9px;color:var(--cyan);font-weight:800;letter-spacing:2.3px;margin-top:3px;text-shadow:0 0 9px rgba(0,234,255,.65)}
   .secure{font-size:9px;color:#e5fcff;border:1px solid rgba(0,234,255,.48);background:rgba(0,234,255,.07);padding:8px 10px;border-radius:30px;white-space:nowrap;box-shadow:0 0 13px rgba(0,234,255,.12);letter-spacing:.8px}
   main{padding:27px 25px 26px}
-  .warning{display:flex;align-items:center;gap:10px;padding:13px 14px;border:1px solid rgba(255,43,214,.68);background:linear-gradient(100deg,rgba(255,43,214,.17),rgba(139,92,255,.1));border-radius:13px;color:#ffd9fa;font-size:11px;font-weight:900;letter-spacing:.8px;margin-bottom:25px;box-shadow:0 0 18px rgba(255,43,214,.12),inset 0 0 15px rgba(255,43,214,.06);text-shadow:0 0 8px rgba(255,43,214,.4)}
-  .warning span{font-size:19px;color:var(--lime);text-shadow:0 0 10px rgba(215,255,0,.7)}
+  .warning{
+    position:relative;display:flex;align-items:center;justify-content:center;gap:12px;
+    padding:16px 14px;border:2px solid #ff1744;border-radius:14px;margin-bottom:25px;
+    color:#fff;background:#e6002e;font-size:clamp(12px,3vw,14px);font-weight:1000;
+    letter-spacing:1px;line-height:1.35;text-align:center;
+    text-shadow:0 0 5px #fff,0 0 12px #ff1744;
+    box-shadow:0 0 8px #ff1744,0 0 20px rgba(255,0,55,.9),inset 0 0 16px rgba(255,255,255,.18);
+    animation:warningFlash .9s steps(2,end) infinite;
+  }
+  .warning-icon{flex:0 0 auto;font-size:25px;color:#fff;text-shadow:0 0 7px currentColor,0 0 15px currentColor;animation:warningIcon .9s steps(2,end) infinite}
+  .warning-text{min-width:0;flex:1 1 auto;font-size:inherit;color:inherit;text-shadow:inherit}
+  @keyframes warningFlash{
+    0%,49%{background:#f00035;color:#fff;border-color:#ff7890;box-shadow:0 0 10px #ff1744,0 0 25px #ff003c,0 0 42px rgba(255,0,60,.7),inset 0 0 18px rgba(255,255,255,.16);text-shadow:0 0 5px #fff,0 0 13px #ff1744}
+    50%,100%{background:#fff000;color:#090600;border-color:#fffca8;box-shadow:0 0 10px #fff000,0 0 25px #fff000,0 0 42px rgba(255,240,0,.72),inset 0 0 18px rgba(255,255,255,.42);text-shadow:0 0 2px #fff,0 0 8px #fff000}
+  }
+  @keyframes warningIcon{0%,49%{color:#fff;transform:scale(1)}50%,100%{color:#090600;transform:scale(1.12)}}
+  .music-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-10px 0 22px;flex-wrap:wrap}
+  .music-toggle{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:10px 15px;border:1px solid rgba(255,43,214,.75);border-radius:12px;background:linear-gradient(105deg,rgba(255,43,214,.18),rgba(139,92,255,.22),rgba(0,234,255,.13));color:#fff;font-size:11px;font-weight:950;letter-spacing:.7px;cursor:pointer;box-shadow:0 0 12px rgba(255,43,214,.22),inset 0 0 14px rgba(139,92,255,.12);text-shadow:0 0 8px rgba(255,43,214,.6);transition:filter .2s,box-shadow .2s}
+  .music-toggle:hover{filter:brightness(1.2);box-shadow:0 0 18px rgba(255,43,214,.4),0 0 24px rgba(0,234,255,.13)}
+  .music-toggle[aria-pressed="true"]{border-color:var(--cyan);box-shadow:0 0 15px rgba(0,234,255,.32),inset 0 0 14px rgba(0,234,255,.13)}
+  .music-note{font-size:16px;line-height:1;animation:noteFloat 1.4s ease-in-out infinite alternate}
+  .music-status{font-size:9px;color:#a99bbd;letter-spacing:1px}
+  @keyframes noteFloat{to{transform:translateY(-3px);text-shadow:0 0 12px var(--cyan)}}
   .eyebrow{font-size:10px;letter-spacing:2.5px;color:var(--cyan);font-weight:900;text-transform:uppercase;margin-bottom:9px;text-shadow:0 0 9px rgba(0,234,255,.45)}
   h1{font-size:clamp(24px,6vw,32px);line-height:1.13;letter-spacing:-.8px;margin:0 0 10px;text-shadow:0 0 18px rgba(255,43,214,.32)}
   .sub{font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 23px;min-height:42px}
@@ -82,7 +103,11 @@
     <div class="secure">● SISTEMA ACTIVO</div>
   </header>
   <main>
-    <div class="warning"><span>⚠</span> ADVERTENCIA: NO APAGUES TU DISPOSITIVO</div>
+    <div class="warning" role="alert"><span class="warning-icon" aria-hidden="true">⚠</span><span class="warning-text">¡ADVERTENCIA! NO APAGUES NI SALGAS DE ESTA PÁGINA</span></div>
+    <div class="music-row">
+      <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false"><span class="music-note" aria-hidden="true">♫</span><span id="music-label">ACTIVAR MÚSICA DE AMBIENTE</span></button>
+      <span class="music-status" id="music-status">AMBIENTE NEÓN · OPCIONAL</span>
+    </div>
     <div id="process">
       <div class="eyebrow">Configuración automática</div>
       <h1 id="headline">Preparando el proceso…</h1>
@@ -141,6 +166,108 @@
     },elapsed);
   }
   $('restart').addEventListener('click',run);
+
+  // Música ambiental original generada con Web Audio: no descarga ni transmite archivos.
+  // El navegador solo permite iniciarla después de una interacción del usuario.
+  const musicButton = $('music-toggle');
+  const musicLabel = $('music-label');
+  const musicStatus = $('music-status');
+  let audioContext = null;
+  let musicMaster = null;
+  let musicTimer = null;
+  let musicBar = 0;
+  let musicOn = false;
+
+  const chordProgression = [
+    {root:110.00, notes:[220.00,261.63,329.63,392.00]}, // Am9
+    {root:87.31, notes:[174.61,220.00,261.63,329.63]},  // Fmaj7
+    {root:73.42, notes:[146.83,220.00,261.63,349.23]},  // Dm9
+    {root:82.41, notes:[164.81,207.65,246.94,311.13]}   // E7sus
+  ];
+
+  function makeVoice(freq, startAt, duration, volume, type, cutoff, attack, pan=0){
+    if(!audioContext || !musicMaster) return;
+    const osc = audioContext.createOscillator();
+    const filter = audioContext.createBiquadFilter();
+    const amp = audioContext.createGain();
+    const panner = audioContext.createStereoPanner ? audioContext.createStereoPanner() : null;
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, startAt);
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(cutoff, startAt);
+    filter.Q.setValueAtTime(.55, startAt);
+    amp.gain.setValueAtTime(.0001, startAt);
+    amp.gain.linearRampToValueAtTime(volume, startAt + attack);
+    amp.gain.setValueAtTime(volume, Math.max(startAt + attack, startAt + duration - Math.min(1.5, duration*.35)));
+    amp.gain.exponentialRampToValueAtTime(.0001, startAt + duration);
+    if(panner){panner.pan.setValueAtTime(pan,startAt);osc.connect(filter);filter.connect(amp);amp.connect(panner);panner.connect(musicMaster)}
+    else{osc.connect(filter);filter.connect(amp);amp.connect(musicMaster)}
+    osc.start(startAt);
+    osc.stop(startAt + duration + .03);
+    osc.onended = () => {osc.disconnect();filter.disconnect();amp.disconnect();if(panner)panner.disconnect()};
+  }
+
+  function scheduleMusicBar(){
+    if(!audioContext || !musicOn) return;
+    const now = audioContext.currentTime + .08;
+    const chord = chordProgression[musicBar % chordProgression.length];
+    // Acordes cálidos y sostenidos, con un bajo suave.
+    makeVoice(chord.root, now, 7.7, .045, 'sine', 260, 1.6, 0);
+    chord.notes.forEach((note,index)=>{
+      makeVoice(note, now, 7.7, .018, 'sine', 1050, 1.8, (index-1.5)*.22);
+      makeVoice(note*2, now+.04, 7.45, .006, 'triangle', 1550, 2.1, (1.5-index)*.18);
+    });
+    // Pequeñas notas cristalinas, muy discretas, para dar movimiento al ambiente.
+    const sequence = [chord.notes[2]*2, chord.notes[1]*2, chord.notes[3]*2, chord.notes[2]*2.5];
+    sequence.forEach((note,index)=>{
+      const at = now + .55 + index*1.72;
+      makeVoice(note, at, 1.15, .012, 'sine', 2200, .025, index%2 ? .28 : -.28);
+    });
+    musicBar++;
+  }
+
+  async function toggleMusic(){
+    if(musicOn){
+      musicOn = false;
+      if(musicTimer){clearInterval(musicTimer);musicTimer=null}
+      if(musicMaster && audioContext){
+        const now=audioContext.currentTime;
+        musicMaster.gain.cancelScheduledValues(now);
+        musicMaster.gain.setTargetAtTime(.0001,now,.18);
+      }
+      musicButton.setAttribute('aria-pressed','false');
+      musicLabel.textContent='ACTIVAR MÚSICA DE AMBIENTE';
+      musicStatus.textContent='MÚSICA SILENCIADA';
+      return;
+    }
+    try{
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if(!AudioCtx){musicStatus.textContent='AUDIO NO COMPATIBLE';return}
+      if(!audioContext){
+        audioContext = new AudioCtx();
+        musicMaster = audioContext.createGain();
+        musicMaster.gain.value = .0001;
+        musicMaster.connect(audioContext.destination);
+      }
+      await audioContext.resume();
+      const now=audioContext.currentTime;
+      musicMaster.gain.cancelScheduledValues(now);
+      musicMaster.gain.setValueAtTime(Math.max(.0001,musicMaster.gain.value),now);
+      musicMaster.gain.linearRampToValueAtTime(.72,now+1.2);
+      musicOn = true;
+      musicBar = 0;
+      scheduleMusicBar();
+      musicTimer = setInterval(scheduleMusicBar,8000);
+      musicButton.setAttribute('aria-pressed','true');
+      musicLabel.textContent='SILENCIAR MÚSICA';
+      musicStatus.textContent='AMBIENTE ACTIVADO · ♪';
+    }catch(error){
+      musicOn=false;
+      musicStatus.textContent='NO SE PUDO INICIAR EL AUDIO';
+    }
+  }
+  musicButton.addEventListener('click',toggleMusic);
+
   run();
 </script>
 </body>
